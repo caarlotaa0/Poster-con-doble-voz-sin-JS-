@@ -1,0 +1,194 @@
+/* -----------------------------------------------------
+   MODO A — CALMA (por defecto)
+----------------------------------------------------- */
+:root {
+    --c1: #8ed4ff;  /* suave azul cielo */
+    --c2: #004466;
+
+    --txt: #e7f6ff;
+    --weight: 200;
+    --size: clamp(70px, 15vw, 220px);
+    --track: 0.15em; /* muy espaciado */
+    --blur: 0px;
+
+    --glow:
+        0 0 25px rgba(180,220,255,0.4),
+        0 0 70px rgba(120,180,255,0.25);
+
+    --calm-o: 1;
+    --noise-o: 0;
+
+    --y: -10px;
+}
+
+/* -----------------------------------------------------
+   MODO B — RUIDO (cuando está el switch)
+----------------------------------------------------- */
+body:has(#paleta:checked) {
+    --c1: #ff3b3b;  /* rojo peligro */
+    --c2: #600000;
+
+    --txt: #ffeaea;
+    --weight: 900;
+    --size: clamp(60px, 14vw, 200px);
+    --track: -0.02em;
+    --blur: 1.5px;
+
+    --glow:
+        0 0 20px rgba(255,0,0,0.6),
+        0 0 50px rgba(255,20,20,0.5),
+        0 0 90px rgba(255,70,70,0.35);
+
+    --calm-o: 0;
+    --noise-o: 1;
+
+    --y: 20px;
+}
+
+/* -----------------------------------------------------
+   GLOBAL
+----------------------------------------------------- */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    background: #0b0b0b;
+    font-family: "Montserrat", sans-serif;
+}
+
+.poster {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    position: relative;
+
+    background:
+        radial-gradient(1500px 1500px at 50% 50%, var(--c1), transparent 60%),
+        radial-gradient(2000px 2000px at 50% 50%, var(--c2), #0b0b0b 70%);
+
+    animation: breathe 6s ease-in-out infinite alternate;
+}
+
+/* -----------------------------------------------------
+   TEXTO
+----------------------------------------------------- */
+h1 {
+    margin: 0;
+    position: absolute;
+    text-align: center;
+
+    font-weight: var(--weight);
+    font-size: var(--size);
+    letter-spacing: var(--track);
+    color: var(--txt);
+
+    transform: translateY(var(--y));
+    filter:
+        blur(var(--blur))
+        drop-shadow(var(--glow));
+
+    transition:
+        opacity .5s,
+        letter-spacing .5s,
+        font-weight .5s,
+        filter .5s,
+        color .5s,
+        transform .5s,
+        font-size .4s;
+}
+
+/* -----------------------------------------------------
+   CALMA — suave, flotante, meditativa
+----------------------------------------------------- */
+.calm {
+    opacity: var(--calm-o);
+    animation: drift 4.5s ease-in-out infinite alternate;
+}
+
+/* movimiento lento tipo aire */
+@keyframes drift {
+    0%   { transform: translateY(calc(var(--y) - 15px)); }
+    100% { transform: translateY(calc(var(--y) + 10px)); }
+}
+
+/* -----------------------------------------------------
+   RUIDO — agresivo, vibrante, saturado
+----------------------------------------------------- */
+.noise {
+    opacity: var(--noise-o);
+    animation:
+        shake .08s infinite,
+        distortion 3s ease-in-out infinite alternate;
+}
+
+/* temblor violento */
+@keyframes shake {
+    0%   { transform: translate(calc(var(--y) + 1px), 0); }
+    25%  { transform: translate(calc(var(--y) - 2px), 1px); }
+    50%  { transform: translate(calc(var(--y) + 3px), -1px); }
+    75%  { transform: translate(calc(var(--y) - 1px), -2px); }
+    100% { transform: translate(calc(var(--y) + 2px), 2px); }
+}
+
+/* distorsión de altavoz saturado */
+@keyframes distortion {
+    0% { letter-spacing: var(--track); }
+    100% { letter-spacing: calc(var(--track) - 0.08em); }
+}
+
+/* -----------------------------------------------------
+   FONDO responsivo
+----------------------------------------------------- */
+@keyframes breathe {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.03); }
+}
+
+/* -----------------------------------------------------
+   SWITCH
+----------------------------------------------------- */
+.ui {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    color: #fff;
+    font: 500 14px/1.2 system-ui;
+}
+
+.ui input {
+    appearance: none;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: #222;
+    position: relative;
+    cursor: pointer;
+}
+
+.ui input::after {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #999, #fff);
+    transition: .3s ease;
+}
+
+.ui input:checked {
+    background: #444;
+}
+
+.ui input:checked::after {
+    left: 21px;
+}
+
+.ui span {
+    margin-left: 8px;
+    opacity: .9;
+}
